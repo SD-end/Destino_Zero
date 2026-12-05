@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">Destino Zero</string>
+
+    <string name="menu_titulo">DESTINO ZERO</string>
+    <string name="menu_subtitulo">SOBREVIVA AO CINTURÃO DE ASTEROIDES</string>
+    <string name="menu_desc_nave">Nave espacial de Destino Zero</string>
+    <string name="menu_formato_recorde">Recorde: %d</string>
+    <string name="menu_rotulo_apelido">APELIDO DO PILOTO</string>
+    <string name="menu_dica_apelido">Digite seu apelido (padrão: Piloto)</string>
+    <string name="menu_apelido_padrao">Piloto</string>
+    <string name="menu_erro_apelido_tamanho">Use de %1$d a %2$d caracteres ou deixe vazio para usar Piloto</string>
+    <string name="menu_erro_apelido_caractere">Use apenas letras, números, espaço, _ ou -</string>
+    <string name="menu_btn_jogar">JOGAR</string>
+    <string name="menu_btn_historico">HISTÓRICO</string>
+
+    <string name="jogo_texto_orb">+%d</string>
+    <string name="jogo_aviso_nivel">NÍVEL %d</string>
+
+    <string name="hud_pontos">%d</string>
+    <string name="hud_nivel">NÍVEL %d</string>
+    <string name="hud_desc_vida">Vida</string>
+
+    <string name="pausa_titulo">Jogo pausado</string>
+    <string name="pausa_mensagem">Deseja continuar ou desistir? Desistir não registra a partida.</string>
+    <string name="pausa_continuar">Continuar</string>
+    <string name="pausa_desistir">Desistir</string>
+
+    <string name="fim_titulo">Fim de jogo</string>
+    <string name="fim_titulo_recorde">Novo recorde!</string>
+    <string name="fim_mensagem">Pontuação: %1$d\nDuração: %2$s</string>
+    <string name="fim_jogar_novamente">Jogar novamente</string>
+    <string name="fim_menu">Menu</string>
+
+    <string name="historico_titulo">HISTÓRICO</string>
+    <string name="historico_em_breve">O histórico de partidas será exibido aqui.</string>
+    <string name="historico_voltar">VOLTAR</string>
 </resources>

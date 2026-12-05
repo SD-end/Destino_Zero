@@ -1,7 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.DestinoZero" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.DestinoZero" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/destaque_ciano</item>
+        <item name="colorOnPrimary">@color/fundo_espaco</item>
+        <item name="android:windowBackground">@color/fundo_espaco</item>
+        <item name="android:statusBarColor">@color/fundo_espaco</item>
+        <item name="android:navigationBarColor">@color/fundo_espaco_base</item>
     </style>
 </resources>
