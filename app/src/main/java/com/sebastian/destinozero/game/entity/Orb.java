@@ -1,24 +1,26 @@
 package com.sebastian.destinozero.game.entity;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 
 import com.sebastian.destinozero.game.GameConfig;
 
 public class Orb extends Entity {
 
-    private final Paint paintNucleo;
-    private final Paint paintHalo;
+    private Bitmap imagem;
+    private float deslocamentoEsquerdaPx;
+    private float deslocamentoTopoPx;
 
-    public Orb(Paint paintNucleo, Paint paintHalo) {
-        this.paintNucleo = paintNucleo;
-        this.paintHalo = paintHalo;
+    public Orb() {
         this.fatorHitbox = GameConfig.FATOR_HITBOX_ORB;
     }
 
-    public void configurar(float diametroPx) {
+    public void configurar(float diametroPx, Bitmap imagem) {
         largura = diametroPx;
         altura = diametroPx;
+        this.imagem = imagem;
+        deslocamentoEsquerdaPx = imagem.getWidth() * GameConfig.ORB_IMG_CENTRO_X_FRACAO;
+        deslocamentoTopoPx = imagem.getHeight() * GameConfig.ORB_IMG_CENTRO_Y_FRACAO;
     }
 
     public void ativar(int faixa, float xCentro) {
@@ -31,7 +33,7 @@ public class Orb extends Entity {
 
     public void atualizar(float dt, float velocidadePx, float alturaTela) {
         y += velocidadePx * dt;
-        if (y - altura / 2f > alturaTela) {
+        if (y - deslocamentoTopoPx > alturaTela) {
             desativar();
             return;
         }
@@ -40,8 +42,6 @@ public class Orb extends Entity {
 
     @Override
     public void desenhar(Canvas canvas) {
-        float raio = largura / 2f;
-        canvas.drawCircle(x, y, raio * GameConfig.ORB_HALO_FATOR, paintHalo);
-        canvas.drawCircle(x, y, raio, paintNucleo);
+        canvas.drawBitmap(imagem, x - deslocamentoEsquerdaPx, y - deslocamentoTopoPx, null);
     }
 }

@@ -4,7 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import java.time.LocalDate;
+import com.sebastian.destinozero.util.DateUtils;
 
 public class PrefsManager {
 
@@ -34,7 +34,7 @@ public class PrefsManager {
         }
         prefs.edit()
                 .putInt(CHAVE_RECORDE, pontuacao)
-                .putString(CHAVE_DATA_RECORDE, LocalDate.now().toString())
+                .putString(CHAVE_DATA_RECORDE, DateUtils.hojeIso())
                 .commit();
         return true;
     }

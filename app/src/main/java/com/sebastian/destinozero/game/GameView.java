@@ -33,6 +33,8 @@ public class GameView extends View {
     private final String[] textosNivel = new String[GameConfig.NIVEL_MAXIMO + 1];
     private final float amplitudeTremorPx;
     private Bitmap naveAtual;
+    private Bitmap asteroideAtual;
+    private Bitmap orbAtual;
 
     private boolean rodando = false;
     private boolean partidaIniciada = false;
@@ -54,18 +56,6 @@ public class GameView extends View {
         paintAvisoNivel.setTypeface(Typeface.DEFAULT_BOLD);
         paintAvisoNivel.setTextSize(sp(GameConfig.TEXTO_NIVEL_TAMANHO_SP));
 
-        Paint corpoAsteroide = new Paint(Paint.ANTI_ALIAS_FLAG);
-        corpoAsteroide.setColor(ContextCompat.getColor(context, R.color.asteroide_corpo));
-        Paint bordaAsteroide = new Paint(Paint.ANTI_ALIAS_FLAG);
-        bordaAsteroide.setColor(ContextCompat.getColor(context, R.color.asteroide_borda));
-        bordaAsteroide.setStyle(Paint.Style.STROKE);
-        bordaAsteroide.setStrokeWidth(dp(GameConfig.BORDA_ASTEROIDE_DP));
-
-        Paint nucleoOrb = new Paint(Paint.ANTI_ALIAS_FLAG);
-        nucleoOrb.setColor(ContextCompat.getColor(context, R.color.orb_nucleo));
-        Paint haloOrb = new Paint(Paint.ANTI_ALIAS_FLAG);
-        haloOrb.setColor(ContextCompat.getColor(context, R.color.orb_halo));
-
         Paint paintTexto = new Paint(Paint.ANTI_ALIAS_FLAG);
         paintTexto.setColor(ContextCompat.getColor(context, R.color.texto_flutuante));
         paintTexto.setTextAlign(Paint.Align.CENTER);
@@ -78,8 +68,7 @@ public class GameView extends View {
         amplitudeTremorPx = dp(GameConfig.TREMOR_AMPLITUDE_DP);
 
         String textoOrb = context.getString(R.string.jogo_texto_orb, GameConfig.PONTOS_POR_ORB);
-        mundo = new GameWorld(random, corpoAsteroide, bordaAsteroide, nucleoOrb, haloOrb,
-                paintTexto, textoOrb);
+        mundo = new GameWorld(random, paintTexto, textoOrb);
     }
 
     public void setGameListener(GameListener listener) {
@@ -98,18 +87,27 @@ public class GameView extends View {
         }
 
         int larguraNave = Math.max(1, (int) (larguraFaixa * GameConfig.NAVE_LARGURA_FRACAO_FAIXA));
-        Bitmap naveEscalada = carregarNave(larguraNave);
-        if (naveEscalada == null) {
-            Log.e(TAG, "Nao foi possivel carregar a imagem da nave.");
+        int larguraAsteroide = Math.max(1, (int) (larguraFaixa
+                * GameConfig.ASTEROIDE_DIAMETRO_FRACAO_FAIXA
+                / GameConfig.ASTEROIDE_IMG_DIAMETRO_FRACAO_LARGURA));
+        int larguraOrb = Math.max(1, (int) (larguraFaixa
+                * GameConfig.ORB_DIAMETRO_FRACAO_FAIXA * GameConfig.ORB_IMG_LARGURA_FATOR));
+        Bitmap naveEscalada = carregarImagemEscalada(R.drawable.nave, larguraNave);
+        Bitmap asteroideEscalado = carregarImagemEscalada(R.drawable.asteroide, larguraAsteroide);
+        Bitmap orbEscalado = carregarImagemEscalada(R.drawable.icone_orbe, larguraOrb);
+        if (naveEscalada == null || asteroideEscalado == null || orbEscalado == null) {
+            Log.e(TAG, "Nao foi possivel carregar as imagens do jogo.");
             return;
         }
 
-        mundo.configurarTela(w, h, centrosFaixas, naveEscalada,
+        mundo.configurarTela(w, h, centrosFaixas, naveEscalada, asteroideEscalado, orbEscalado,
                 dp(GameConfig.TEXTO_FLUTUANTE_SUBIDA_DP));
-        if (naveAtual != null && naveAtual != naveEscalada) {
-            naveAtual.recycle();
-        }
+        reciclarSeTrocou(naveAtual, naveEscalada);
+        reciclarSeTrocou(asteroideAtual, asteroideEscalado);
+        reciclarSeTrocou(orbAtual, orbEscalado);
         naveAtual = naveEscalada;
+        asteroideAtual = asteroideEscalado;
+        orbAtual = orbEscalado;
 
         if (!partidaIniciada) {
             partidaIniciada = true;
@@ -117,10 +115,16 @@ public class GameView extends View {
         }
     }
 
-    private Bitmap carregarNave(int larguraAlvo) {
+    private static void reciclarSeTrocou(Bitmap anterior, Bitmap nova) {
+        if (anterior != null && anterior != nova) {
+            anterior.recycle();
+        }
+    }
+
+    private Bitmap carregarImagemEscalada(int idImagem, int larguraAlvo) {
         BitmapFactory.Options opcoes = new BitmapFactory.Options();
         opcoes.inJustDecodeBounds = true;
-        BitmapFactory.decodeResource(getResources(), R.drawable.nave, opcoes);
+        BitmapFactory.decodeResource(getResources(), idImagem, opcoes);
         if (opcoes.outWidth <= 0 || opcoes.outHeight <= 0) {
             return null;
         }
@@ -131,7 +135,7 @@ public class GameView extends View {
         opcoes.inJustDecodeBounds = false;
         opcoes.inSampleSize = amostra;
         opcoes.inScaled = false;
-        Bitmap original = BitmapFactory.decodeResource(getResources(), R.drawable.nave, opcoes);
+        Bitmap original = BitmapFactory.decodeResource(getResources(), idImagem, opcoes);
         if (original == null) {
             return null;
         }

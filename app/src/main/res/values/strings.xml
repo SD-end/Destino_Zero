@@ -31,7 +31,17 @@
     <string name="fim_jogar_novamente">Jogar novamente</string>
     <string name="fim_menu">Menu</string>
 
-    <string name="historico_titulo">HISTÓRICO</string>
-    <string name="historico_em_breve">O histórico de partidas será exibido aqui.</string>
+    <string name="historico_titulo">Histórico de Jogadas</string>
+    <string name="historico_aba_recentes">Recentes</string>
+    <string name="historico_aba_top10">Top 10</string>
+    <string name="historico_vazio">Nenhuma partida registrada ainda.</string>
+    <string name="historico_erro">Não foi possível carregar o histórico.</string>
+    <string name="historico_indisponivel">Histórico indisponível</string>
+    <string name="historico_tentar_novamente">Tentar novamente</string>
+    <string name="historico_formato_posicao">%dº</string>
+    <string name="historico_formato_pontos">%d pts</string>
+    <string name="historico_formato_duracao">Duração %s</string>
+    <string name="historico_data_invalida">--/--/----</string>
+    <string name="historico_desc_trofeu">Maior pontuação da lista</string>
     <string name="historico_voltar">VOLTAR</string>
 </resources>

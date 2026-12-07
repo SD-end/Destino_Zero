@@ -46,9 +46,9 @@ public final class GameConfig {
     public static final float FATOR_HITBOX = 0.70f;
     public static final float FATOR_HITBOX_ORB = 1.20f;
 
-    public static final int ASTEROIDE_VERTICES = 9;
-    public static final float ASTEROIDE_RAIO_MIN_FRACAO = 0.78f;
-    public static final float ASTEROIDE_ROTACAO_MAX_GRAUS_S = 90f;
+    public static final float ASTEROIDE_IMG_DIAMETRO_FRACAO_LARGURA = 1.0f;
+    public static final float ASTEROIDE_IMG_CENTRO_X_FRACAO = 0.509f;
+    public static final float ASTEROIDE_IMG_CENTRO_Y_FRACAO = 0.713f;
 
     public static final float TREMOR_AMPLITUDE_DP = 8f;
     public static final float TEXTO_FLUTUANTE_SUBIDA_DP = 60f;
@@ -56,8 +56,9 @@ public final class GameConfig {
     public static final float TEXTO_NIVEL_TAMANHO_SP = 40f;
     public static final float AVISO_NIVEL_Y_FRACAO_ALTURA = 0.40f;
     public static final float LINHA_FAIXA_LARGURA_DP = 1f;
-    public static final float BORDA_ASTEROIDE_DP = 2f;
-    public static final float ORB_HALO_FATOR = 1.6f;
+    public static final float ORB_IMG_LARGURA_FATOR = 1.6f;
+    public static final float ORB_IMG_CENTRO_X_FRACAO = 0.488f;
+    public static final float ORB_IMG_CENTRO_Y_FRACAO = 0.514f;
 
     public static final int POOL_ASTEROIDES = 24;
     public static final int POOL_ORBS = 12;

@@ -16,14 +16,18 @@
     <color name="texto_secundario">#FF94A3C8</color>
 
     <color name="linha_faixa">#33FFFFFF</color>
-    <color name="asteroide_corpo">#FF6D5D4F</color>
-    <color name="asteroide_borda">#FFA08A73</color>
-    <color name="orb_nucleo">#FF7CFFB2</color>
-    <color name="orb_halo">#5531FF8F</color>
-    <color name="texto_flutuante">#FF7CFFB2</color>
+    <color name="texto_flutuante">#FF9EF3FF</color>
     <color name="aviso_nivel">#FF00E5FF</color>
 
     <color name="hud_fundo">#99000000</color>
     <color name="hud_texto">#FFF4F7FF</color>
     <color name="hud_pontos_recorde">#FFFFD54F</color>
+
+    <color name="transparente">#00000000</color>
+    <color name="medalha_ouro">#FFFFE082</color>
+    <color name="medalha_ouro_fundo">#FF3A3322</color>
+    <color name="medalha_prata">#FFE3E9F5</color>
+    <color name="medalha_prata_fundo">#FF2B3348</color>
+    <color name="medalha_bronze">#FFFFC79E</color>
+    <color name="medalha_bronze_fundo">#FF3B2A24</color>
 </resources>

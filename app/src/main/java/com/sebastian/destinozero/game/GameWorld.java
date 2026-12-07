@@ -41,16 +41,15 @@ public class GameWorld {
     private float avisoNivelRestanteS;
     private boolean notificarTudo;
 
-    public GameWorld(Random random, Paint corpoAsteroide, Paint bordaAsteroide,
-                     Paint nucleoOrb, Paint haloOrb, Paint paintTexto, String textoOrb) {
+    public GameWorld(Random random, Paint paintTexto, String textoOrb) {
         this.random = random;
         this.spawner = new Spawner(random);
         this.textoOrb = textoOrb;
         for (int i = 0; i < asteroides.length; i++) {
-            asteroides[i] = new Asteroid(corpoAsteroide, bordaAsteroide);
+            asteroides[i] = new Asteroid();
         }
         for (int i = 0; i < orbs.length; i++) {
-            orbs[i] = new Orb(nucleoOrb, haloOrb);
+            orbs[i] = new Orb();
         }
         for (int i = 0; i < textos.length; i++) {
             textos[i] = new FloatingText(paintTexto);
@@ -62,7 +61,8 @@ public class GameWorld {
     }
 
     public void configurarTela(float larguraTela, float altura, float[] centros,
-                               Bitmap imagemNave, float subidaTexto) {
+                               Bitmap imagemNave, Bitmap imagemAsteroide, Bitmap imagemOrb,
+                               float subidaTexto) {
         this.centrosFaixas = centros;
         this.alturaTela = altura;
         this.subidaTextoPx = subidaTexto;
@@ -71,13 +71,14 @@ public class GameWorld {
         nave.configurar(centros, imagemNave.getWidth(),
                 altura * GameConfig.NAVE_Y_FRACAO_ALTURA, imagemNave);
 
-        float diametroAsteroide = larguraFaixa * GameConfig.ASTEROIDE_DIAMETRO_FRACAO_FAIXA;
+        float diametroAsteroide =
+                imagemAsteroide.getWidth() * GameConfig.ASTEROIDE_IMG_DIAMETRO_FRACAO_LARGURA;
         for (Asteroid a : asteroides) {
-            a.configurar(diametroAsteroide, random);
+            a.configurar(diametroAsteroide, imagemAsteroide);
         }
         float diametroOrb = larguraFaixa * GameConfig.ORB_DIAMETRO_FRACAO_FAIXA;
         for (Orb o : orbs) {
-            o.configurar(diametroOrb);
+            o.configurar(diametroOrb, imagemOrb);
         }
     }
 
@@ -183,7 +184,7 @@ public class GameWorld {
             if (spawner.asteroidesNaLinha[faixa]) {
                 Asteroid livre = pegarAsteroideLivre();
                 if (livre != null) {
-                    livre.ativar(faixa, centrosFaixas[faixa], random);
+                    livre.ativar(faixa, centrosFaixas[faixa]);
                 }
             }
         }
