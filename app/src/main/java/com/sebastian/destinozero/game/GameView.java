@@ -13,6 +13,7 @@ import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 
 import com.sebastian.destinozero.R;
 
@@ -22,9 +23,17 @@ public class GameView extends View {
 
     private static final String TAG = "GameView";
     private static final float NANOS_POR_S = 1_000_000_000f;
+    private static final int ALFA_MAXIMO = 255;
+    private static final int[] PARTES_FUNDO = {
+            R.drawable.bg_espaco_0,
+            R.drawable.bg_espaco_1,
+            R.drawable.bg_espaco_2,
+            R.drawable.bg_espaco_3
+    };
 
     private final Random random = new Random();
     private final GameWorld mundo;
+    private final SpaceBackground fundo;
     private final float[] centrosFaixas = new float[GameConfig.NUM_FAIXAS];
 
     private final int corFundo;
@@ -69,6 +78,14 @@ public class GameView extends View {
 
         String textoOrb = context.getString(R.string.jogo_texto_orb, GameConfig.PONTOS_POR_ORB);
         mundo = new GameWorld(random, paintTexto, textoOrb);
+
+        int corEscurecimento = ColorUtils.setAlphaComponent(
+                ContextCompat.getColor(context, R.color.black),
+                Math.round(GameConfig.FUNDO_ESCURECIMENTO_ALFA * ALFA_MAXIMO));
+        fundo = SpaceBackground.carregar(getResources(), PARTES_FUNDO, corEscurecimento);
+        if (fundo == null) {
+            Log.e(TAG, "Nao foi possivel carregar o fundo espacial.");
+        }
     }
 
     public void setGameListener(GameListener listener) {
@@ -80,6 +97,9 @@ public class GameView extends View {
         super.onSizeChanged(w, h, oldw, oldh);
         if (w == 0 || h == 0) {
             return;
+        }
+        if (fundo != null) {
+            fundo.configurarTela(w, h);
         }
         float larguraFaixa = (float) w / GameConfig.NUM_FAIXAS;
         for (int i = 0; i < GameConfig.NUM_FAIXAS; i++) {
@@ -157,9 +177,14 @@ public class GameView extends View {
             ultimoQuadroNs = agoraNs;
             dt = Math.min(dt, GameConfig.DT_MAXIMO_MS / 1000f);
             mundo.atualizar(dt);
+            if (fundo != null && !mundo.isFimDeJogo()) {
+                fundo.atualizar(dt, GameConfig.velocidadeFundoTelasPorSegundo(mundo.getNivel()));
+            }
         }
 
-        canvas.drawColor(corFundo);
+        if (fundo == null || !fundo.desenhar(canvas)) {
+            canvas.drawColor(corFundo);
+        }
         if (partidaIniciada) {
             desenharCena(canvas);
         }
@@ -231,6 +256,9 @@ public class GameView extends View {
 
     public void reiniciarPartida() {
         mundo.reiniciar();
+        if (fundo != null) {
+            fundo.reiniciar();
+        }
         rodando = false;
         retomar();
     }

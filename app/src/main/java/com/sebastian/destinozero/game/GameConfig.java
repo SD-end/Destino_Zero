@@ -64,6 +64,17 @@ public final class GameConfig {
     public static final int POOL_ORBS = 12;
     public static final int POOL_TEXTOS = 8;
 
+    public static final float FATOR_FUNDO = 0.15f;
+    public static final float FUNDO_ESCURECIMENTO_ALFA = 0.45f;
+
+    public static final float VOLUME_MUSICA = 0.4f;
+    public static final float VOLUME_EFEITOS = 0.8f;
+    public static final int SOM_MAX_STREAMS = 4;
+
+    public static float velocidadeFundoTelasPorSegundo(int nivel) {
+        return FATOR_FUNDO * velocidadeTelasPorSegundo(nivel);
+    }
+
     public static int nivelPorTempo(float segundosSobrevividos) {
         if (segundosSobrevividos <= 0f) {
             return NIVEL_MINIMO;

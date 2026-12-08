@@ -37,10 +37,6 @@ public class Match {
         return jogador;
     }
 
-    public String getGrupo() {
-        return grupo;
-    }
-
     public String getData() {
         return data;
     }
@@ -51,9 +47,5 @@ public class Match {
 
     public int getDuracao() {
         return duracao;
-    }
-
-    public Boolean getNovoRecorde() {
-        return novoRecorde;
     }
 }

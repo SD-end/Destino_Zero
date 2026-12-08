@@ -10,11 +10,6 @@ public class JogadasResponse {
     public JogadasResponse() {
     }
 
-    public JogadasResponse(boolean sucesso, List<Match> jogadas) {
-        this.sucesso = sucesso;
-        this.jogadas = jogadas;
-    }
-
     public boolean isSucesso() {
         return sucesso;
     }

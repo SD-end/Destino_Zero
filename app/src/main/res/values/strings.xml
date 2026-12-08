@@ -12,6 +12,8 @@
     <string name="menu_erro_apelido_caractere">Use apenas letras, números, espaço, _ ou -</string>
     <string name="menu_btn_jogar">JOGAR</string>
     <string name="menu_btn_historico">HISTÓRICO</string>
+    <string name="menu_som_desligar">Som ligado. Toque para desligar</string>
+    <string name="menu_som_ligar">Som desligado. Toque para ligar</string>
 
     <string name="jogo_texto_orb">+%d</string>
     <string name="jogo_aviso_nivel">NÍVEL %d</string>
@@ -36,7 +38,6 @@
     <string name="historico_aba_top10">Top 10</string>
     <string name="historico_vazio">Nenhuma partida registrada ainda.</string>
     <string name="historico_erro">Não foi possível carregar o histórico.</string>
-    <string name="historico_indisponivel">Histórico indisponível</string>
     <string name="historico_tentar_novamente">Tentar novamente</string>
     <string name="historico_formato_posicao">%dº</string>
     <string name="historico_formato_pontos">%d pts</string>
@@ -44,4 +45,9 @@
     <string name="historico_data_invalida">--/--/----</string>
     <string name="historico_desc_trofeu">Maior pontuação da lista</string>
     <string name="historico_voltar">VOLTAR</string>
+
+    <string name="envio_falhou">Não foi possível enviar a partida. Seu recorde continua salvo no aparelho.</string>
+    <string name="rede_erro_status">Resposta HTTP %d</string>
+    <string name="rede_erro_conexao">Falha de conexão: %s</string>
+    <string name="rede_erro_resposta_invalida">Resposta inválida do servidor</string>
 </resources>

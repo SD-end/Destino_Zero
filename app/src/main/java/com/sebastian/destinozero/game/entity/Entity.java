@@ -44,12 +44,4 @@ public abstract class Entity {
     public float getY() {
         return y;
     }
-
-    public float getAltura() {
-        return altura;
-    }
-
-    public int getFaixa() {
-        return faixa;
-    }
 }

@@ -10,5 +10,9 @@ public interface GameListener {
 
     void onTime(int segundos);
 
+    void onOrbCollected();
+
+    void onShipHit();
+
     void onGameOver(int pontuacao, int duracaoSegundos);
 }

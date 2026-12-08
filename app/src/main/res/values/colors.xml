@@ -15,6 +15,8 @@
     <color name="texto_primario">#FFF4F7FF</color>
     <color name="texto_secundario">#FF94A3C8</color>
 
+    <color name="menu_escurecimento">#990B0F1A</color>
+
     <color name="linha_faixa">#33FFFFFF</color>
     <color name="texto_flutuante">#FF9EF3FF</color>
     <color name="aviso_nivel">#FF00E5FF</color>

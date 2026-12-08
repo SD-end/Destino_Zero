@@ -12,6 +12,7 @@ public class PrefsManager {
     private static final String CHAVE_RECORDE = "high_score";
     private static final String CHAVE_DATA_RECORDE = "high_score_date";
     private static final String CHAVE_APELIDO = "player_nick";
+    private static final String CHAVE_SOM_ATIVO = "som_ativo";
 
     private final SharedPreferences prefs;
 
@@ -21,10 +22,6 @@ public class PrefsManager {
 
     public int getRecorde() {
         return prefs.getInt(CHAVE_RECORDE, 0);
-    }
-
-    public String getDataRecorde() {
-        return prefs.getString(CHAVE_DATA_RECORDE, "");
     }
 
     @SuppressLint("ApplySharedPref")
@@ -45,5 +42,13 @@ public class PrefsManager {
 
     public void salvarApelido(String apelido) {
         prefs.edit().putString(CHAVE_APELIDO, apelido).apply();
+    }
+
+    public boolean isSomAtivo() {
+        return prefs.getBoolean(CHAVE_SOM_ATIVO, true);
+    }
+
+    public void salvarSomAtivo(boolean ativo) {
+        prefs.edit().putBoolean(CHAVE_SOM_ATIVO, ativo).apply();
     }
 }

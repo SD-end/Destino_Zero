@@ -221,6 +221,7 @@ public class GameWorld {
         tremorRestanteS = GameConfig.TREMOR_BATIDA_MS / 1000f;
         nave.tornarInvulneravel();
         if (listener != null) {
+            listener.onShipHit();
             listener.onLives(vidas);
         }
         if (vidas <= 0) {
@@ -240,6 +241,7 @@ public class GameWorld {
             texto.ativar(textoOrb, orb.getX(), orb.getY(), subidaTextoPx);
         }
         if (listener != null) {
+            listener.onOrbCollected();
             listener.onScore(pontos);
         }
     }

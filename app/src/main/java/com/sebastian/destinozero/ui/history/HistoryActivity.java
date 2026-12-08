@@ -9,11 +9,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.sebastian.destinozero.R;
 import com.sebastian.destinozero.data.MatchRepository;
+import com.sebastian.destinozero.data.model.JogadasResponse;
 import com.sebastian.destinozero.data.model.Match;
 import com.sebastian.destinozero.databinding.ActivityHistoryBinding;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import retrofit2.Call;
 
 public class HistoryActivity extends AppCompatActivity {
 
@@ -23,6 +26,7 @@ public class HistoryActivity extends AppCompatActivity {
     private MatchAdapter adapter;
     private MatchRepository repository;
     private List<Match> partidasCarregadas;
+    private Call<JogadasResponse> chamadaEmAndamento;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,10 +49,24 @@ public class HistoryActivity extends AppCompatActivity {
         carregarPartidas();
     }
 
+    @Override
+    protected void onDestroy() {
+        cancelarCarregamento();
+        super.onDestroy();
+    }
+
+    private void cancelarCarregamento() {
+        if (chamadaEmAndamento != null) {
+            chamadaEmAndamento.cancel();
+            chamadaEmAndamento = null;
+        }
+    }
+
     private void carregarPartidas() {
+        cancelarCarregamento();
         partidasCarregadas = null;
         mostrarCarregando();
-        repository.listarPartidas(new MatchRepository.ListarPartidasCallback() {
+        chamadaEmAndamento = repository.listarPartidas(new MatchRepository.ListarPartidasCallback() {
             @Override
             public void onSucesso(List<Match> partidas) {
                 if (isFinishing() || isDestroyed()) {

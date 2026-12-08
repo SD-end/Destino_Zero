@@ -27,6 +27,20 @@ public class MainActivity extends AppCompatActivity {
         binding.btnJogar.setOnClickListener(v -> jogar());
         binding.btnHistorico.setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+        binding.btnSom.setOnClickListener(v -> alternarSom());
+        mostrarEstadoSom(prefs.isSomAtivo());
+    }
+
+    private void alternarSom() {
+        boolean ativo = !prefs.isSomAtivo();
+        prefs.salvarSomAtivo(ativo);
+        mostrarEstadoSom(ativo);
+    }
+
+    private void mostrarEstadoSom(boolean ativo) {
+        binding.btnSom.setImageResource(ativo ? R.drawable.ic_som_ligado : R.drawable.ic_som_desligado);
+        binding.btnSom.setContentDescription(getString(
+                ativo ? R.string.menu_som_desligar : R.string.menu_som_ligar));
     }
 
     @Override
