@@ -1,138 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_espaco_menu"
     android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingTop="24dp"
-    android:paddingEnd="20dp"
-    android:paddingBottom="20dp"
     tools:context=".ui.history.HistoryActivity">
 
-    <TextView
-        android:id="@+id/tvTitulo"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:letterSpacing="0.06"
-        android:text="@string/historico_titulo"
-        android:textColor="@color/texto_primario"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
 
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggleLista"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        app:checkedButton="@id/btnRecentes"
-        app:selectionRequired="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRecentes"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="@string/historico_aba_recentes"
-            android:textColor="@color/selector_aba_texto"
-            android:textStyle="bold"
-            app:backgroundTint="@color/selector_aba_fundo"
-            app:strokeColor="@color/destaque_ciano"
-            app:strokeWidth="1.5dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnTop10"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="@string/historico_aba_top10"
-            android:textColor="@color/selector_aba_texto"
-            android:textStyle="bold"
-            app:backgroundTint="@color/selector_aba_fundo"
-            app:strokeColor="@color/destaque_ciano"
-            app:strokeWidth="1.5dp" />
-
-    </com.google.android.material.button.MaterialButtonToggleGroup>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:layout_weight="1">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvPartidas"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:visibility="gone"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="5"
-            tools:listitem="@layout/item_match"
-            tools:visibility="visible" />
-
-        <ProgressBar
-            android:id="@+id/pbCarregando"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center"
-            android:indeterminateTint="@color/destaque_ciano"
-            android:visibility="gone" />
-
-        <LinearLayout
-            android:id="@+id/layoutEstado"
+        <TextView
+            android:id="@+id/tvTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
             android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:visibility="gone">
+            android:letterSpacing="0.06"
+            android:text="@string/historico_titulo"
+            android:textColor="@color/texto_primario"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvEstado"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="@color/texto_secundario"
-                android:textSize="16sp"
-                tools:text="@string/historico_erro" />
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleLista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:checkedButton="@id/btnRecentes"
+            app:selectionRequired="true"
+            app:singleSelection="true">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTentarNovamente"
-                android:layout_width="wrap_content"
+                android:id="@+id/btnRecentes"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:layout_marginTop="16dp"
-                android:paddingStart="24dp"
-                android:paddingEnd="24dp"
-                android:text="@string/historico_tentar_novamente"
-                android:textColor="@color/fundo_espaco"
+                android:layout_weight="1"
+                android:text="@string/historico_aba_recentes"
+                android:textColor="@color/selector_aba_texto"
                 android:textStyle="bold"
-                app:backgroundTint="@color/destaque_ciano"
-                app:cornerRadius="14dp" />
+                app:backgroundTint="@color/selector_aba_fundo"
+                app:strokeColor="@color/destaque_ciano"
+                app:strokeWidth="1.5dp" />
 
-        </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTop10"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/historico_aba_top10"
+                android:textColor="@color/selector_aba_texto"
+                android:textStyle="bold"
+                app:backgroundTint="@color/selector_aba_fundo"
+                app:strokeColor="@color/destaque_ciano"
+                app:strokeWidth="1.5dp" />
 
-    </FrameLayout>
+        </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnVoltar"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:letterSpacing="0.1"
-        android:text="@string/historico_voltar"
-        android:textColor="@color/destaque_ciano"
-        android:textStyle="bold"
-        app:cornerRadius="14dp"
-        app:strokeColor="@color/destaque_ciano"
-        app:strokeWidth="1.5dp" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1">
 
-</LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPartidas"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="5"
+                tools:listitem="@layout/item_match"
+                tools:visibility="visible" />
+
+            <ProgressBar
+                android:id="@+id/pbCarregando"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/destaque_ciano"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/layoutEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvEstado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="16sp"
+                    tools:text="@string/historico_erro" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTentarNovamente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:text="@string/historico_tentar_novamente"
+                    android:textColor="@color/fundo_espaco"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/destaque_ciano"
+                    app:cornerRadius="14dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVoltar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:letterSpacing="0.1"
+            android:text="@string/historico_voltar"
+            android:textColor="@color/destaque_ciano"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/destaque_ciano"
+            app:strokeWidth="1.5dp" />
+
+    </LinearLayout>
+
+</FrameLayout>
